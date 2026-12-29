@@ -396,3 +396,13 @@ footer .sos a{display:flex;align-items:center;gap:12px;padding:8px 0;font-weight
 .ana .sv .im{inset:0 0 26%}.ana .sv li::before{background:linear-gradient(to top,#0a2d52 0,#0a2d52 26%,rgba(8,36,67,.86) 42%,rgba(8,36,67,.05) 76%)}
 @media(max-width:600px){.ana .ic{display:none}.ana .sv .im{inset:0 0 34%}.ana .sv li::before{background:linear-gradient(to top,#0a2d52 0,#0a2d52 34%,rgba(8,36,67,.8) 47%,rgba(8,36,67,.03) 72%)}}
 nav a{white-space:nowrap}@media(max-width:1220px){nav{gap:17px;font-size:.97rem}header .c{gap:16px}}
+/* mobil menüde açılır başlık, referans ızgarası */
+.mn .mh,.mn .mh[open]{border:0;border-bottom:1px solid var(--line);border-radius:0;margin:0}
+.mn .mh summary{display:block;width:auto;height:auto;padding:12px 44px 12px 0;border:0;border-radius:0;font-weight:700;font-size:inherit;color:inherit}
+.mn .mh summary::after,.mn .mh[open] summary::after{content:"";right:8px;top:calc(50% - 8px);width:10px;height:10px;border:solid var(--blue);border-width:0 2.5px 2.5px 0;transform:rotate(45deg);transition:transform .2s}
+.mn .mh[open] summary::after{top:calc(50% - 3px);transform:rotate(225deg)}
+.mn .mh ul{padding-bottom:8px}.mn .mh li:last-child a{border:0}
+.rf{grid-template-columns:repeat(6,minmax(0,1fr))}.rf li{grid-template-columns:minmax(0,1fr);min-width:0}.rf li img{min-width:0;max-width:100%}
+@media(max-width:1120px){.rf{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:600px){.rf{grid-template-columns:repeat(3,minmax(0,1fr))}.rfa{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.rfa li{height:auto;min-height:150px;padding:16px 12px}}
+@media(max-width:600px){.mn>div{padding-bottom:96px}}
