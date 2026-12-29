@@ -329,3 +329,70 @@ footer .sos a{display:flex;align-items:center;gap:12px;padding:8px 0;font-weight
 .lb .kp{top:8px;right:12px}.lb .on1{left:16px;top:calc(50% - 26px)}.lb .so1{right:16px;top:calc(50% - 26px)}
 .lb.tek1 :is(.on1,.so1,.sy){visibility:hidden}
 @media(max-width:700px){.lb .sh{padding:0 8px}.lb .on1{left:10px}.lb .so1{right:10px}.lb :is(.on1,.so1){background:rgba(4,18,34,.62)}.lb p{font-size:.94rem}}
+
+/* --- Ana sayfa, Aralık 2026 --- */
+.pw{font-size:.74rem;font-weight:500;color:#8fa9c2;margin-top:6px}
+/* referans logoları */
+.rf li{background:#fff;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}.rf li img{transition:transform .25s ease}
+@media(hover:hover){.rf li:hover{transform:translateY(-5px);border-color:#a9c8e4;box-shadow:0 14px 28px rgba(10,45,82,.14)}.rf li:hover img{transform:scale(1.06)}}
+.bo h3{margin-top:0}
+/* açılış */
+.ana .hero{position:relative;isolation:isolate;background:var(--navy)}
+.ana .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(8,36,67,.97) 0,rgba(8,36,67,.86) 42%,rgba(8,36,67,.62) 100%),url(img/zemin.webp) center/cover}
+.ana .hero .c{padding-block:64px 122px;grid-template-columns:.78fr 1.22fr;gap:52px}
+.ana .hero h1{font-size:clamp(2.1rem,3.35vw,3rem);line-height:1.12}
+.ana .hero .lead{color:#e3edf7;margin:20px 0 30px}
+.ana .tr{border-radius:12px}
+.ana .quick{margin-top:-62px}.ana .quick form{border-radius:12px}
+.ana section{padding-block:clamp(64px,7.500vw,108px)}
+.ana .hero+.quick+section{padding-top:clamp(60px,6.500vw,92px)}
+.ana h2{font-size:clamp(1.9rem,3.7vw,3rem)}.ana .t{margin-bottom:46px}
+/* hizmetler: fotoğraf kartları */
+.ana .sv{gap:16px}
+.ana .sv li{position:relative;isolation:isolate;border:0;border-radius:12px;min-height:392px;justify-content:flex-end;background:var(--navy)}
+.ana .sv .im{position:absolute;inset:0;height:auto;z-index:-2}.ana .sv .im img{transition:transform .6s ease}
+.ana .sv li::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(5,27,51,.96) 0,rgba(5,27,51,.82) 36%,rgba(5,27,51,.06) 74%)}
+.ana .sv .b{flex:none;padding:0 20px 20px;color:#fff}
+.ana .ic{width:auto;height:auto;border:0;margin:0;background:none;color:#ffb064;display:block}.ana .ic svg{width:30px;height:30px}
+.ana .sv h3{font-size:1.28rem;margin:8px 0 6px}.ana .sv p{color:#dbe7f2;margin-bottom:18px;min-height:3em}
+.ana .sv .go{color:#fff}.ana .sv .go a+a{background:#fff;border-color:#fff;color:var(--navy)}.ana .sv .go a+a:hover{background:var(--orange);border-color:var(--orange);color:var(--ink)}
+@media(hover:hover){.ana .sv li:hover .im img{transform:scale(1.05)}.ana .ga figure:hover img{transform:scale(1.04)}}
+/* neden */
+.ana .why .c{grid-template-columns:1fr 1fr;gap:64px}.ana .why .pic{border-radius:12px;height:clamp(300px,calc(100vh - 290px),500px)}
+.ana .fe{gap:30px 32px}.ana .fe .ib{border-radius:50%;box-shadow:0 4px 14px rgba(10,45,82,.1)}
+.ana .num{padding-block:52px}
+/* işler: farklı boylar */
+.ana .ga{grid-template-columns:repeat(12,1fr);grid-auto-rows:clamp(150px,18.500vw,250px);gap:12px}
+.ana .ga figure{height:auto;border-radius:12px;grid-column:span 4}.ana .ga img{transition:transform .6s ease}
+.ana .ga figure:nth-child(1){grid-area:1/1/span 2/span 6}.ana .ga figure:nth-child(2){grid-area:1/7/span 2/span 3}.ana .ga figure:nth-child(5){grid-area:1/10/span 2/span 3}
+.ana .ga figcaption{left:0;right:0;bottom:0;border-radius:0;background:linear-gradient(to top,rgba(5,27,51,.88),rgba(5,27,51,0));color:#fff;padding:46px 18px 15px;font-size:1.02rem}
+.ana .more a{display:inline-flex;align-items:center;min-height:50px;padding:0 26px;border:1.5px solid var(--blue);border-radius:6px}.ana .more a:hover{background:var(--blue);color:#fff;text-decoration:none}
+/* adımlar: birbirine bağlı */
+.ana .st li{position:relative}.ana .st li+li::before{content:"";position:absolute;top:46px;right:calc(50% + 62px);width:calc(100% - 100px);border-top:2px dashed #9dbdd9}
+.ana .st .n{border:0;box-shadow:0 8px 24px rgba(10,45,82,.12)}
+.ana .rf li{height:124px;border-radius:12px}
+/* yorum, bölge, soru */
+.ana .yo li{border:1px solid var(--line);border-radius:12px;background:#fbfdff}
+.ana .bo>div{border:0;border-radius:12px;background:var(--sky);padding:32px}.ana .bo li a{background:#fff}.ana .bo li a:hover{background:var(--blue)}
+.ana .tk form,.ana .call{border-radius:12px}
+.ana .sss details{border-radius:10px}
+@media(max-width:1120px){.ana .sv li{min-height:340px}.ana .hero .c{gap:34px}}
+@media(max-width:900px){.ana .hero .c,.ana .why .c{grid-template-columns:minmax(0,1fr)}.ana .hero .c{padding-block:44px 100px;gap:32px}.ana .hero::before{background:linear-gradient(rgba(8,36,67,.93),rgba(8,36,67,.8)),url(img/zemin.webp) center/cover}
+ .ana .why .c{gap:44px}.ana .st li+li::before{content:none}
+ .ana .ga figure:nth-child(1){grid-area:1/1/span 2/span 12}.ana .ga figure:nth-child(2){grid-area:3/1/span 2/span 6}.ana .ga figure:nth-child(5){grid-area:3/7/span 2/span 6}.ana .ga{grid-auto-rows:clamp(130px,24vw,230px)}}
+@media(max-width:600px){body{padding-bottom:0}footer{padding-bottom:96px}
+ .ana section{padding-block:56px}.ana .t{margin-bottom:28px}
+ .ana .hero .c{padding-block:32px 88px;gap:26px}.ana .hero h1{font-size:clamp(1.95rem,8.700vw,2.35rem)}.ana .hero .lead{font-size:1.05rem;margin:14px 0 22px}
+ .ana .sl{margin-inline:0}.ana .tr{border-radius:10px}
+ .ana .sv{gap:10px}.ana .sv li{min-height:264px;border-radius:10px}.ana .sv .b{padding:0 12px 12px}.ana .sv h3{font-size:1.06rem;margin:6px 0 8px}.ana .ic svg{width:26px;height:26px}.ana .sv .go{gap:4px}.ana .sv .go a{min-height:42px;display:flex;align-items:center}.ana .sv .go a+a{justify-content:center;padding:0 10px}
+ .ana .why .pic{height:340px}.ana .fe{gap:20px}
+ .ana .num{padding-block:36px}
+ .ana .ga{gap:8px;grid-auto-rows:34vw}.ana .ga figure{border-radius:10px;grid-column:span 6}.ana .ga figure:nth-child(6){grid-column:span 12}.ana .ga figcaption{left:0;bottom:0;padding:34px 12px 10px;font-size:.9rem}
+ .ana .st ol{gap:30px 14px}.ana .rf li{height:84px;border-radius:9px}
+ .ana .tk .c{gap:30px}.ana .tk form{grid-template-columns:1fr 1fr;gap:16px 12px}.ana .tk form>label:nth-of-type(-n+5){grid-column:1/-1}.ana .tk form>label:nth-of-type(8){grid-column:1/-1}
+ .ana .yo ul{gap:10px}.ana .yo li{padding:20px}.ana .bo{gap:12px}.ana .bo>div{padding:24px 18px}.ana .bo li a{padding:10px 14px}}
+@media(prefers-reduced-motion:reduce){.rf li,.rf li img,.ana .sv .im img,.ana .ga img{transition:none}.rf li:hover,.rf li:hover img,.ana .sv li:hover .im img,.ana .ga figure:hover img{transform:none}}
+.ana .sss{padding-top:0!important}
+.ana .sv .im{inset:0 0 26%}.ana .sv li::before{background:linear-gradient(to top,#0a2d52 0,#0a2d52 26%,rgba(8,36,67,.86) 42%,rgba(8,36,67,.05) 76%)}
+@media(max-width:600px){.ana .ic{display:none}.ana .sv .im{inset:0 0 34%}.ana .sv li::before{background:linear-gradient(to top,#0a2d52 0,#0a2d52 34%,rgba(8,36,67,.8) 47%,rgba(8,36,67,.03) 72%)}}
+nav a{white-space:nowrap}@media(max-width:1220px){nav{gap:17px;font-size:.97rem}header .c{gap:16px}}
