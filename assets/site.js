@@ -98,4 +98,21 @@ document.addEventListener("click",function(e){var k=e.target.closest(".mz button
  d.onclose=function(){document.documentElement.style.overflow="";d.remove();k.focus&&k.focus()};document.body.append(d);document.documentElement.style.overflow="hidden";git(c);d.showModal();q(".kp").focus({focusVisible:false})});
 /* Mobil menü: bağlantıya basınca kapanır */
 var mn=document.querySelector(".mn");if(mn){mn.addEventListener("click",function(e){if(e.target.closest("a"))mn.open=false});document.addEventListener("click",function(e){if(mn.open&&!mn.contains(e.target))mn.open=false});document.addEventListener("keydown",function(e){if(e.key==="Escape")mn.open=false})}
+/* Çerez tercihleri. Google etiketleri eklendiğinde: seçim yapılana kadar izin "denied" kalır,
+   seçim değişince gtag consent güncellenir ve dataLayer'a "cerez_tercihi" olayı düşer. */
+window.dataLayer=window.dataLayer||[];
+var gt=function(){dataLayer.push(arguments)},CK="reset_cerez",
+ oku=function(){var m=document.cookie.match(/(?:^|; )reset_cerez=a([01])r([01])/);return m&&{a:m[1]==="1",r:m[2]==="1"}},
+ izin=function(k){return {analytics_storage:k&&k.a?"granted":"denied",ad_storage:k&&k.r?"granted":"denied",ad_user_data:k&&k.r?"granted":"denied",ad_personalization:k&&k.r?"granted":"denied"}},
+ kok=(document.querySelector('.ysl a')||{href:""}).href.replace(/kullanim-kosullari\/.*$/,""),cz,donus;
+gt("consent","default",izin(oku()));
+function yaz(a,r){document.cookie=CK+"=a"+(a?1:0)+"r"+(r?1:0)+"; max-age=15552000; path=/; samesite=lax"+(location.protocol==="https:"?"; secure":"");gt("consent","update",izin({a:a,r:r}));dataLayer.push({event:"cerez_tercihi",analitik:!!a,reklam:!!r});cz.remove();cz=null;if(donus)donus.focus()}
+function cerezAc(sec,b){if(cz)cz.remove();donus=b;var k=oku()||{};cz=document.createElement("div");cz.className="cz";cz.setAttribute("role","dialog");cz.setAttribute("aria-labelledby","czb");cz.tabIndex=-1;
+ cz.innerHTML='<h2 id="czb">Çerez tercihleriniz</h2><p>Sitenin çalışması için zorunlu çerezler kullanıyoruz. İzin verirseniz ziyaretleri ölçmek ve reklam sonuçlarını izlemek için isteğe bağlı çerezler de kullanırız. Ayrıntılar <a href="'+kok+'cerez-politikasi/">Çerez Politikası</a>’nda.</p><div class="czs" hidden><label><input type="checkbox" checked disabled>Zorunlu<span>Her zaman açık</span></label><label><input type="checkbox" class="cza">Analitik</label><label><input type="checkbox" class="czr">Reklam</label></div><div class="czd"><button type="button" class="cz0">Tümünü reddet</button><button type="button" class="cz1">Tümünü kabul et</button><button type="button" class="czt">Tercihleri seç</button></div>';
+ document.body.appendChild(cz);var q=function(x){return cz.querySelector(x)},ac=function(){q(".czs").hidden=false;q(".czt").textContent="Tercihleri kaydet"};
+ q(".cza").checked=!!k.a;q(".czr").checked=!!k.r;if(sec)ac();
+ q(".cz0").onclick=function(){yaz(0,0)};q(".cz1").onclick=function(){yaz(1,1)};q(".czt").onclick=function(){if(q(".czs").hidden)ac();else yaz(q(".cza").checked,q(".czr").checked)};
+ if(b)cz.focus()}
+document.addEventListener("click",function(e){var b=e.target.closest(".ctb");if(b)cerezAc(true,b)});
+if(!oku()){var bekle=function(){if(document.querySelector(".kopuk"))setTimeout(bekle,300);else cerezAc()};bekle()}
 })();
