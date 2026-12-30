@@ -4,14 +4,19 @@ wl=function(t){return "https://wa.me/905323455252?text="+encodeURIComponent(t)},
 /* Bilgisayardan dosya olarak açılırsa klasör bağlantılarını düzelt */
 if(location.protocol==="file:")document.querySelectorAll("a[href]").forEach(function(a){var h=a.getAttribute("href");if(!/^[a-z]+:|^#/.test(h)&&/(^|\/)(#.*)?$/.test(h))a.setAttribute("href",h.replace(/(#.*)?$/,"index.html$1"))});
 
+/* KVKK kutusu: işaretlenmeden teklif gönderilmez */
+function kvkk(f){var k=f.elements.kvkk,u=f.querySelector(".kvu");if(!k||k.checked)return true;
+ u.hidden=false;k.setAttribute("aria-invalid","true");k.focus();return false}
+document.querySelectorAll(".kv input").forEach(function(k){k.checked=false;k.addEventListener("change",function(){if(k.checked){k.removeAttribute("aria-invalid");k.closest(".kv").querySelector(".kvu").hidden=true}})});
+
 /* Yatay hızlı teklif */
 document.querySelectorAll(".quick form").forEach(function(f){
  var h=f.elements.h,i=f.elements.i,m=f.elements.m;
  function birim(){f.querySelector(".bm").textContent=adet(h.value)?"Adet":"Metrekare"}
  h.addEventListener("change",birim);birim();
  function t(){return "Merhaba, "+(i.value?i.value+" için ":"")+(+m.value>0?(adet(h.value)?m.value+" adet ":"yaklaşık "+m.value+" m² "):"")+h.value.toLocaleLowerCase("tr")+" teklifi almak istiyorum."}
- f.addEventListener("submit",function(e){e.preventDefault();
-window.open(wl(t()),"_blank","noopener")})});
+ f.addEventListener("submit",function(e){e.preventDefault();if(!kvkk(f))return;
+  window.open(wl(t()),"_blank","noopener")})});
 
 /* Ayrıntılı teklif formu */
 if($("f")){
@@ -22,9 +27,9 @@ if($("f")){
  var text=function(){var v=function(i){return $(i).value.trim()};
   return ["Merhaba,","","Aşağıdaki alan için teklifinizi rica ederiz.","",
   !!v("fr")&&"Firma: "+v("fr"),"Yetkili: "+v("ad"),"E-posta: "+v("ep"),"Telefon: "+v("te"),"Hizmet: "+v("hz"),!!v("m2")&&(adet(v("hz"))?"Adet: "+v("m2"):"Metrekare: yaklaşık "+v("m2")+" m²"),!!v("ilce")&&"İlçe: "+v("ilce"),!!v("ar")&&"Adres: "+v("ar"),!!v("dt2")&&"Detay: "+v("dt2"),"","İyi çalışmalar."].filter(function(x){return x!==false}).join("\r\n")};
- $("f").addEventListener("submit",function(e){e.preventDefault();$("ok").hidden=false;
+ $("f").addEventListener("submit",function(e){e.preventDefault();if(!kvkk($("f")))return;$("ok").hidden=false;
   location.href="mailto:"+M+"?subject="+encodeURIComponent("Teklif Talebi: "+($("fr").value.trim()||$("ad").value.trim())+", "+$("hz").value)+"&body="+encodeURIComponent(text())});
- $("wb").addEventListener("click",function(){if($("f").reportValidity())window.open(wl(text()),"_blank","noopener")});
+ $("wb").addEventListener("click",function(){if($("f").reportValidity()&&kvkk($("f")))window.open(wl(text()),"_blank","noopener")});
  $("cp").addEventListener("click",function(){var b=this,t=text(),ok=function(){b.textContent="Kopyalandı"};
   function old(){var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();document.execCommand("copy");a.remove();ok()}
   if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok,old);else old()});
