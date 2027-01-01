@@ -429,3 +429,24 @@ nav a{white-space:nowrap}@media(max-width:1220px){nav{gap:17px;font-size:.97rem}
  .yt2{border:0;overflow:visible;background:none}.yt2 table{min-width:0;display:block}.yt2 thead{display:none}.yt2 tbody,.yt2 tr,.yt2 td{display:block}.yt2 tr{border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin-bottom:12px;background:#fff}.yt2 td{padding:7px 0;border:0}.yt2 td::before{content:attr(data-b);display:block;font-size:.82rem;font-weight:700;color:var(--soft)}}
 @media print{header,.strip,footer,.fl,.bar,.cz,.ust .yol,.yaz{display:none!important}.ust{background:none;color:#000}.ust .c,.blok{padding-block:8px}body{font-size:11pt;padding:0}.satir{padding-bottom:18px}.satir.uzun{padding-bottom:90px}.yasal h2{font-size:13pt}}
 @media(max-width:1120px){.quick .kv{margin-block:0;order:1}.quick .gx{order:2}}
+/* ekran ölçüsü kuralı (2027-01-01): içerik ortalı ve en fazla 1200px, satır en çok 80 harf, fotoğraf ve kart grupları tek ekrana sığar */
+.yazi{max-width:650px;font-size:17px}.yasal .yazi{max-width:650px}
+.yazi:has(>.galeri,>.vids,>.sayilar)>:is(p,h2,h3,ul,ol){max-width:650px}
+.gust{background:var(--navy)}
+@media(min-width:1441px){.gust .serit{inset:0 calc((100% - 1440px)/2);-webkit-mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}}
+@media(min-width:901px){
+ .yk{grid-template-columns:minmax(0,650px) 330px;justify-content:space-between}
+ #icerik .blok figure>img,#icerik .yazi>figure img{max-height:max(340px,calc(100vh - 190px));width:auto;max-width:100%;margin-inline:auto;border-radius:8px}
+ .ikili>figure img{width:100%!important;max-height:min(520px,calc(100vh - 190px))!important}
+ .ana .sv li{min-height:clamp(262px,calc((100vh - 172px)/2),392px)}
+ .ana .ga{grid-auto-rows:clamp(150px,min(18.5vw,calc((100vh - 196px)/3)),250px)}
+ .mz{grid-auto-rows:clamp(150px,min(18.5vw,calc((100vh - 172px)/2)),256px)}
+}
+@media(min-width:901px) and (max-height:860px){
+ header .c{height:96px}.logo{width:106px}.yk .yan{top:112px}html{scroll-padding-top:106px}
+ .ana .hero .c{padding-block:34px 92px}.ana .hero h1{font-size:clamp(2rem,3vw,2.6rem)}.ana .hero .lead{margin:14px 0 22px}
+ .ana section{padding-block:clamp(48px,8vh,72px)}.ana .t{margin-bottom:28px}.ana h2{font-size:clamp(1.8rem,3vw,2.4rem)}
+ .tk form{padding:22px 28px;gap:12px 18px}.tk form :is(select,input:not([type=checkbox])){height:44px;margin-top:4px}.tk form textarea{height:76px;margin-top:4px}
+ .gust{min-height:clamp(340px,56vh,480px)}
+}
+@media(min-width:901px) and (max-height:700px){.tk form{padding:16px 24px;gap:8px 18px}.tk form :is(select,input:not([type=checkbox])){height:38px}.tk form textarea{height:54px}.tk .go2 .btn{min-height:46px;padding-block:8px}}
