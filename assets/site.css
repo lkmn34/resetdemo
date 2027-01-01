@@ -497,3 +497,78 @@ nav a{white-space:nowrap}@media(max-width:1220px){nav{gap:17px;font-size:.97rem}
 @media(max-width:600px){.bo .bl ul{grid-template-columns:1fr}.uc .btn{width:100%}}
 @media(prefers-reduced-motion:reduce){.akb::after{transition:none}}
 .rfa li span a{text-decoration:underline;text-underline-offset:3px;color:var(--blue)}
+
+/* ===== v13: iç sayfalar (ana sayfaya dokunmaz, hepsi body:not(.ana) altında) =====
+   Fikir: sayfa başlığının zemini, yıkama başlığının halıda bıraktığı yan yana geçiş izleri. Gerisi sade: kutu ve gölge yok, çizgi ve hiza var. */
+body:not(.ana) .ust:not(.gust){background:var(--navy) linear-gradient(90deg,var(--navy) 22%,rgba(10,45,82,0) 82%),var(--navy);background:linear-gradient(90deg,var(--navy) 24%,rgba(10,45,82,0) 88%),repeating-linear-gradient(104deg,#0a2d52 0 86px,#103a66 86px 89px,#0d335c 89px 172px,#0a2b4f 172px 175px)}
+body:not(.ana) .slst,body:not(.ana) .slst img{border-radius:6px}
+/* Hızlı teklif: uçan kutu yerine bölümün kendisi */
+body:not(.ana) .duz .quick{padding-block:34px;border-top:1px solid var(--line)}
+body:not(.ana) .duz .quick form{background:none;border:0;border-radius:0;box-shadow:none;padding:0}
+/* Yazı akışı */
+body:not(.ana) .blok:nth-child(even){background:none}
+body:not(.ana) .blok{padding-block:clamp(26px,3vw,40px)}
+body:not(.ana) #icerik>.blok:first-child{padding-top:clamp(36px,4.400vw,60px)}body:not(.ana) #icerik>.blok:last-child{padding-bottom:clamp(40px,4.800vw,66px)}
+body:not(.ana) .giris .yazi:first-child{font-size:1.3rem;font-weight:700;line-height:1.4;color:var(--navy)}
+body:not(.ana) .giris .yazi+.yazi{margin-top:16px}
+@media(min-width:1001px){
+ body:not(.ana) .blok .c:not(.ikili)>.yazi:not(.genis){margin-inline:0}
+ body:not(.ana) .giris>.c{display:grid;grid-template-columns:360px minmax(0,650px);column-gap:76px;align-items:start}body:not(.ana) .giris .yazi+.yazi{margin-top:3px}
+ body:not(.ana) .blok .c:not(.ikili)>.yazi:not(.genis):has(>h2){display:grid;grid-template-columns:360px minmax(0,650px);column-gap:76px;max-width:none}
+ body:not(.ana) .blok .c:not(.ikili)>.yazi:not(.genis):has(>h2)>*{grid-column:2;min-width:0}
+ body:not(.ana) .blok .c:not(.ikili)>.yazi:not(.genis):has(>h2)>h2{grid-column:1;grid-row:span 4;font-size:1.5rem;line-height:1.28}
+ body:not(.ana) .blok .c:not(.ikili)>.yazi:not(.genis)>*+h2,body:not(.ana) .blok .c:not(.ikili)>.yazi:not(.genis)>*+h2+*{margin-top:46px}
+ body:not(.ana) .blok .c:not(.ikili)>.yazi:not(.genis)>h2:first-child+*{margin-top:0}
+ body:not(.ana) .blok .c:not(.ikili)>.yazi:not(.genis):not(:has(>h2)),body:not(.ana) .giris .c>.yazi.yazi+.yazi{margin-left:0}
+ body:not(.ana) main:not(:has(>.tk)) .blok:not(.giris) .c:not(.ikili)>.yazi.yazi:not(.genis):not(:has(>h2)){margin-left:436px;max-width:650px}
+ /* Fotoğraflı satırlar: yazı hep başlıkla aynı hizada başlar */
+ body:not(.ana) .ikili,body:not(.ana) .ikili.ters{grid-template-columns:minmax(0,1fr) 470px;gap:76px;align-items:start}
+ body:not(.ana) .ikili.ters>.yazi{order:0}body:not(.ana) .ikili>figure img{max-height:min(430px,calc(100vh - 190px))!important}
+}
+@media(max-width:1000px){body:not(.ana) .blok .c:not(.ikili)>.yazi{margin-inline:0}body:not(.ana) .arat{margin-inline:0}body:not(.ana) .akm .akh,body:not(.ana) .akm .yazi{max-width:none}body:not(.ana) .akm .yazi>p{max-width:650px}}
+/* Soru listesi ve ilçe listeleri: ayrı kutular yerine çizgili liste */
+body:not(.ana) .yazi details{background:none;border:0;border-top:1px solid #b9ccdd;border-radius:0}body:not(.ana) .yazi details:last-of-type{border-bottom:1px solid #b9ccdd}
+body:not(.ana) .yazi details>summary{padding-left:0}body:not(.ana) .yazi details>*:not(summary){padding-inline:0 40px}
+body:not(.ana) .bo.iki{column-gap:76px}body:not(.ana) .bo.iki .bl{border:0;border-top:3px solid var(--navy);border-radius:0;background:none}
+body:not(.ana) .bl>summary{padding-left:0}body:not(.ana) .bo .bl ul{padding-inline:0}body:not(.ana) .bl .more{padding-inline:0}
+body:not(.ana) .t{text-align:left;margin:0 0 28px;max-width:none}body:not(.ana) .t p{max-width:650px}
+/* Hizmetler: kutusuz liste, fotoğraf solda */
+body:not(.ana) .sv.uzun{grid-template-columns:1fr 1fr;gap:0 76px}
+body:not(.ana) .sv.uzun li{display:grid;grid-template-columns:200px minmax(0,1fr);gap:26px;border:0;border-top:1px solid #b9ccdd;border-radius:0;background:none;padding-block:28px;overflow:visible}
+body:not(.ana) .sv.uzun .im{height:232px;border-radius:6px}body:not(.ana) .sv.uzun .b{padding:0}
+body:not(.ana) .sv.uzun .ic{display:none}body:not(.ana) .sv.uzun h3{margin:0 0 8px;font-size:1.28rem}
+/* Referanslar ve sayılar */
+body:not(.ana) .rf{gap:0;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+body:not(.ana) .rf li{border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;padding:22px 16px 16px}
+body:not(.ana) .rf li:hover{transform:none;box-shadow:none;background:#f5f9fd}
+body:not(.ana) .sayilar{gap:0;text-align:left;border-block:3px solid var(--navy);padding-block:26px}
+body:not(.ana) .say{background:none;color:var(--ink);border-radius:0;padding:4px 20px 4px 24px;border-left:1px solid #b9ccdd}body:not(.ana) .say:first-child{padding-left:0;border:0}body:not(.ana) .say b{color:var(--navy)}
+/* Blog: ilk yazı önde, diğerleri kutusuz */
+body:not(.ana) .bg{gap:40px 30px}body:not(.ana) .bg a{border:0;border-radius:0;background:none}body:not(.ana) .bg .im{border-radius:6px}body:not(.ana) .bg .b{padding:14px 0 0}
+@media(min-width:901px){body:not(.ana) main:has(.arat) .bg>li:first-child{grid-column:1/-1}body:not(.ana) main:has(.arat) .bg>li:first-child a{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:48px;align-items:center;padding-bottom:40px;border-bottom:1px solid #b9ccdd}
+ body:not(.ana) main:has(.arat) .bg>li:first-child .im{max-height:min(400px,calc(100vh - 200px));width:100%}body:not(.ana) main:has(.arat) .bg>li:first-child :is(h2,h3){font-size:1.9rem;line-height:1.22}body:not(.ana) .arat{margin-inline:0}}
+body:not(.ana) .yh{border:0;border-top:3px solid var(--navy);border-radius:0;padding:16px 0 0}
+body:not(.ana) #icindekiler{border:0;border-radius:6px}
+body:not(.ana) #icerik .galeri figure{border:0;background:none}body:not(.ana) #icerik .galeri figcaption{padding:10px 0 0}
+/* İletişim */
+body:not(.ana) .tk form{border:0;box-shadow:none;border-radius:6px}
+body:not(.ana) .ikili>figure:has(img[src*="/logo.jpg"]){max-width:300px}
+@media(max-width:1120px){body:not(.ana) .sv.uzun{grid-template-columns:minmax(0,1fr)}body:not(.ana) .sv.uzun .im{height:210px}}
+@media(max-width:900px){
+ body:not(.ana) .akm .blok:first-child{padding-top:28px}body:not(.ana) .akm .blok{padding-block:0}body:not(.ana) .akm .blok:not(:has(.akh)){padding-block:10px 22px}
+ body:not(.ana) .akm>.blok.giris{padding-block:28px 24px}body:not(.ana) .bo .bl ul{padding-inline:0}body:not(.ana) .bl>summary{padding-left:0}
+ body:not(.ana) .yh:has(.akh){padding:0}body:not(.ana) .sayilar{gap:22px 0}body:not(.ana) .say:nth-child(odd){padding-left:0;border:0}}
+@media(max-width:600px){body:not(.ana) .sv.uzun li{grid-template-columns:112px minmax(0,1fr);gap:16px;padding-block:22px}body:not(.ana) .sv.uzun .im{height:132px}body:not(.ana) .sv.uzun h3{font-size:1.12rem}body:not(.ana) .ust:not(.gust){background:linear-gradient(90deg,var(--navy) 10%,rgba(10,45,82,.2)),repeating-linear-gradient(104deg,#0a2d52 0 62px,#103a66 62px 64px,#0d335c 64px 124px,#0a2b4f 124px 126px)}}
+/* Az sayıda fotoğraf ve video yazı sütunuyla aynı hizada */
+@media(min-width:1001px){body:not(.ana) #icerik .genis>:is(.galeri,.vids){justify-content:start}body:not(.ana) #icerik .genis>:is(.galeri,.vids):not(:has(>:nth-child(4))){margin-left:436px}
+ body:not(.ana) .yazi:has(>.sayilar)>:is(p,h2,h3){margin-inline:0}}
+body:not(.ana) #icerik .blok .galeri figure>img{width:100%;margin:0}
+body:not(.ana) .dar .more{text-align:left}body:not(.ana) .dh{margin-inline:0}
+/* Ana sayfa: düzen aynı, yalnızca kutu gölgeleri ve süs çerçeveleri kalktı */
+.ana .quick form{border-top:0;box-shadow:0 1px 0 #b9ccdd}
+.ana .tk form{border-top:0;box-shadow:none}
+.ana .fe .ib{width:38px;background:none;box-shadow:none;border-radius:0}.ana .fe .ib svg{width:30px;height:30px}
+.ana .st .n{box-shadow:none;border:1.5px solid #9dbad4}
+.ana .why .pic figcaption{left:0;right:auto;bottom:0;border-radius:0 6px 0 0;padding:10px 18px}
+.ana .rf{gap:0;border-top:1px solid var(--line);border-left:1px solid var(--line)}.ana .rf li{border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0}.ana .rf li:hover{transform:none;box-shadow:none;background:#f5f9fd}
+.ana .sss details{border:0;border-top:1px solid #b9ccdd;border-radius:0;margin:0}.ana .sss details:last-of-type{border-bottom:1px solid #b9ccdd}.ana .sss details summary{padding-left:0}.ana .sss details>*:not(summary){padding-left:0}
